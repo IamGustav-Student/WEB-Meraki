@@ -14,27 +14,23 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body id="inicio">
-    <!-- Audio System (Pre-loaded for better response) -->
-    <audio id="bg-music" loop preload="auto">
-        <source src="https://www.chosic.com/wp-content/uploads/2021/04/Ancient-Rite-Music.mp3" type="audio/mpeg">
+    <!-- Audio System -->
+    <audio id="bg-music" loop preload="auto" 
+           onplay="document.getElementById('music-btn').classList.remove('muted');"
+           onpause="document.getElementById('music-btn').classList.add('muted');">
+        <source src="https://archive.org/download/Lineage2Soundtrack/Lineage2_06_Dion_Theme.mp3" type="audio/mpeg">
     </audio>
 
     <script>
         function toggleMusic() {
             const music = document.getElementById('bg-music');
-            const musicBtns = document.querySelectorAll('.btn-secondary span, #music-btn');
-            
             if (music.paused) {
-                music.play().then(() => {
-                    document.querySelectorAll('.music-toggle-text').forEach(el => el.textContent = "PAUSAR MÚSICA");
-                    document.getElementById('music-btn').classList.remove('muted');
-                }).catch(err => {
-                    alert("Por favor, haz clic en cualquier parte de la web primero para que el navegador permita el sonido.");
+                music.play().catch(err => {
+                    console.error("Playback failed:", err);
+                    alert("Para escuchar la música, haz clic en cualquier parte de la web primero.");
                 });
             } else {
                 music.pause();
-                document.querySelectorAll('.music-toggle-text').forEach(el => el.textContent = "ACTIVAR MÚSICA");
-                document.getElementById('music-btn').classList.add('muted');
             }
         }
     </script>
@@ -84,12 +80,6 @@
                     <a href="#descargas" class="btn-play">Download Client</a>
                     <a href="#descargas" class="btn-secondary" style="border-color: var(--cyan-primary); color: var(--cyan-primary);">Descargar System Meraki</a>
                 </div>
-                <a href="javascript:void(0)" onclick="toggleMusic()" class="btn-secondary" style="border-color: var(--cyan-primary); color: var(--cyan-primary); max-width: 300px; display: flex; align-items: center; gap: 10px;">
-                    <svg viewBox="0 0 24 24" style="width: 18px; fill: currentColor;">
-                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-                    </svg>
-                    <span class="music-toggle-text">ACTIVAR MÚSICA</span>
-                </a>
             </div>
         </div>
     </section>
@@ -194,7 +184,7 @@
                 <div class="pack-title">EL STARTER</div>
                 <div class="pack-coins">500</div>
                 <div class="pack-bonus" style="opacity: 0;">-</div>
-                <div class="pack-price">$6.00</div>
+                <div class="pack-price">$6</div>
                 <a href="#" class="btn-pack">Comprar</a>
             </div>
 
@@ -202,7 +192,7 @@
                 <div class="pack-title">PACK VIP</div>
                 <div class="pack-coins">1.000</div>
                 <div class="pack-bonus" style="opacity: 0;">-</div>
-                <div class="pack-price">$12.00</div>
+                <div class="pack-price">$12</div>
                 <a href="#" class="btn-pack">Comprar</a>
             </div>
 
@@ -210,7 +200,7 @@
                 <div class="pack-title">EL AHORRO</div>
                 <div class="pack-coins">2.300</div>
                 <div class="pack-bonus">+ 217 Bonus Incluidos</div>
-                <div class="pack-price">$25.00</div>
+                <div class="pack-price">$25</div>
                 <a href="#" class="btn-pack">Comprar</a>
             </div>
 
@@ -218,7 +208,7 @@
                 <div class="pack-title">BONUS MASIVO</div>
                 <div class="pack-coins">6.000</div>
                 <div class="pack-bonus green">+ 1.000 Bonus Incluidos</div>
-                <div class="pack-price">$60.00</div>
+                <div class="pack-price">$60</div>
                 <a href="#" class="btn-pack">Comprar</a>
             </div>
 
@@ -226,7 +216,7 @@
                 <div class="pack-title">EL "WHALE"</div>
                 <div class="pack-coins">12.500</div>
                 <div class="pack-bonus green">+ 2.500 Bonus Incluidos</div>
-                <div class="pack-price">$120.00</div>
+                <div class="pack-price">$120</div>
                 <a href="#" class="btn-pack">Comprar</a>
             </div>
         </div>
@@ -253,6 +243,7 @@
                             <li><span>Blessed Res.</span> <span class="highlight">Pack Especial</span></li>
                             <li><span>Cosméticos</span> <span class="highlight">Corona & Capas</span></li>
                         </ul>
+                        <p style="font-size: 0.65rem; color: var(--text-muted); margin-top: 1rem; font-style: italic;">+item de Tier 2 y Tier 3</p>
                     </div>
                 </div>
 
@@ -269,6 +260,7 @@
                             <li><span>Bundles Materiales</span> <span class="highlight">100 unidades</span></li>
                             <li><span>Buff Scrolls</span> <span class="highlight">20 min duration</span></li>
                         </ul>
+                        <p style="font-size: 0.65rem; color: var(--text-muted); margin-top: 1rem; font-style: italic;">+item de Tier 3</p>
                     </div>
                 </div>
 
@@ -299,7 +291,7 @@
             
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 4rem; margin-top: 4rem;">
                 <div>
-                    <h3 class="text-cyan" style="margin-bottom: 2rem; letter-spacing: 4px;">Horario Prime</h3>
+                    <h3 class="text-cyan" style="margin-bottom: 2rem; letter-spacing: 4px;">Horario Prime <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-body); letter-spacing: 1px; display: block; margin-top: 5px;">(Horarios Argentina)</span></h3>
                     <div class="events-schedule">
                         <div class="event-row"><span class="event-time">14:00</span> <span class="event-name">Team vs Team (TvT)</span></div>
                         <div class="event-row"><span class="event-time">16:00</span> <span class="event-name">Capture the Flag (CtF)</span></div>
@@ -323,7 +315,7 @@
                         <li><span class="text-cyan">Barakiel (Nobleza)</span> <span class="highlight text-cyan">6hs ± 1h</span></li>
                     </ul>
                     <p style="margin-top: 2rem; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">
-                        Anuncio Global en el chat 15 minutos antes de cada aparición.
+                        Respawn original ajustado a la dinámica del servidor.
                     </p>
                 </div>
             </div>
@@ -364,11 +356,6 @@
         </div>
     </footer>
 
-    <!-- Audio Player (Simple Version) -->
-    <audio id="bg-music" loop>
-        <source src="https://archive.org/download/Lineage2Soundtrack/Lineage2_05_Battle_Theme_1.mp3" type="audio/mpeg">
-    </audio>
-
     <div id="music-btn" class="music-control muted" onclick="toggleMusic()" title="Activar música">
         <svg viewBox="0 0 24 24">
             <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
@@ -379,24 +366,8 @@
         const music = document.getElementById('bg-music');
         const btn = document.getElementById('music-btn');
 
-        function toggleMusic() {
-            if (music.paused) {
-                music.play().then(() => {
-                    btn.classList.remove('muted');
-                    // Actualizar también el botón del Hero si existe
-                    const heroBtn = document.querySelector('.btn-music-hero span');
-                    if(heroBtn) heroBtn.textContent = "PAUSAR MÚSICA";
-                }).catch(err => {
-                    console.error("Playback failed:", err);
-                    alert("Error al reproducir: Asegúrate de hacer clic en cualquier parte de la web primero para que el navegador permita el sonido.");
-                });
-            } else {
-                music.pause();
-                btn.classList.add('muted');
-                const heroBtn = document.querySelector('.btn-music-hero span');
-                if(heroBtn) heroBtn.textContent = "ACTIVAR MÚSICA DE BATALLA";
-            }
-        }
+        // Note: toggleMusic is already defined in the head script, 
+        // removing duplicate definitions to avoid conflicts.
 
         // Generate Orbs
         function createMeteors() {

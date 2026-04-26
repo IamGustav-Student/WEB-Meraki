@@ -354,36 +354,41 @@ nav {
 }
 
 .rate-box {
-  background: rgba(0, 242, 255, 0.02);
-  border: 1px solid rgba(0, 242, 255, 0.2);
-  padding: 1.5rem 2.5rem;
+  background: rgba(100, 100, 100, 0.2);
+  border: 1px solid rgba(0, 242, 255, 0.3);
+  padding: 1.5rem 2rem;
   text-align: center;
   min-width: 180px;
-  backdrop-filter: blur(10px);
   position: relative;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
 }
 
 .rate-box:hover {
-  background: rgba(0, 242, 255, 0.08);
-  border-color: var(--cyan-primary);
+  background: rgba(255, 255, 255, 0.3);
   transform: translateY(-5px);
-  box-shadow: 0 0 20px var(--cyan-glow);
+  box-shadow: 0 0 30px var(--cyan-glow);
 }
 
 .rate-box .label {
-  font-size: 0.7rem;
-  color: var(--text-muted);
+  font-size: 0.8rem;
+  color: #000000;
   text-transform: uppercase;
   letter-spacing: 2px;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
+  font-weight: 800;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
 }
 
 .rate-box .value {
   font-family: var(--font-title);
-  font-size: 2.2rem;
-  color: var(--cyan-primary);
-  text-shadow: 0 0 20px var(--cyan-glow);
+  font-size: 2.5rem;
+  color: #000000;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 
 /* VIP Section */
